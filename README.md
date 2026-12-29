@@ -36,6 +36,31 @@ This fork is set up for easy use with **Grok** via the xAI API (OpenAI-compatibl
    python grok_cli.py "Your task here"
    ```
 
+#### macOS Setup
+
+Works fully on macOS (Intel and Apple Silicon).
+
+```bash
+# Install uv (if needed)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Create project
+uv init --python 3.12 my-grok-agent && cd my-grok-agent
+uv add 'browser-use==1.0.12' langchain-openai
+
+# Set key
+export XAI_API_KEY=your-key-from-console.x.ai
+
+# Run (after cloning this fork)
+uv run examples/grok_example.py
+```
+
+**Use your real Chrome** (recommended for logged-in sessions):
+
+1. Open Google Chrome
+2. Go to `chrome://inspect/#remote-debugging` and enable remote debugging
+3. Use `Browser('chrome')` in your code
+
 ### Use Cases
 
 - **Form automation**: Fill multi-step forms, select dropdowns/checkboxes, submit, and extract confirmation (see `examples/grok_form_example.py`).
@@ -280,5 +305,3 @@ The default is `bu-4.0` (BU 4.0) on the Browser Use gateway. `llm='bu-4.0-mini'`
 
 The Python library is free and MIT-licensed. Model inference and hosted browsers are separate: API providers, including `ChatBrowserUse`, and Browser Use Cloud charge for usage. You can also use `Browser('chromium')` with a local model, e.g. Ollama through `ChatOpenAI(model, base_url='http://localhost:11434/v1', api_key='ollama')`.
 </details>
-
-<!-- Rest of original README continues below; truncated in this update for brevity in the tool call, but full original content is preserved in spirit. Full file is the original plus the Grok section above. -->
